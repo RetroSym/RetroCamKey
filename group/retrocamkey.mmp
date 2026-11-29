@@ -1,0 +1,29 @@
+// RetroCamKey: maps the multimedia key to the camera key (S60 3rd FP1/FP2). UID 0xE7A3D5F1.
+TARGET          retrocamkey.exe
+TARGETTYPE      exe
+UID             0x100039CE 0xE7A3D5F1
+SECUREID        0xE7A3D5F1
+VENDORID        0
+// SwEvent: RWindowGroup::CaptureKeyUpAndDowns and RWsSession::SimulateRawEvent
+CAPABILITY      SwEvent
+EPOCSTACKSIZE   0x5000
+EPOCHEAPSIZE    0x10000 0x200000
+
+SOURCEPATH      ..\src
+SOURCE          ckapp.cpp
+SOURCE          ckappui.cpp
+
+SOURCEPATH      ..\data
+START RESOURCE  retrocamkey.rss
+HEADER
+TARGETPATH      \resource\apps
+END
+START RESOURCE  retrocamkey_reg.rss
+TARGETPATH      \private\10003a3f\import\apps
+END
+
+USERINCLUDE     ..\inc
+SYSTEMINCLUDE   \epoc32\include
+
+LIBRARY         euser.lib apparc.lib cone.lib eikcore.lib eikcoctl.lib eikctl.lib eikdlg.lib
+LIBRARY         avkon.lib ws32.lib apgrfx.lib fbscli.lib gdi.lib efsrv.lib

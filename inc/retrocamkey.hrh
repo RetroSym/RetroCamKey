@@ -1,0 +1,15 @@
+#ifndef RETROCAMKEY_HRH
+#define RETROCAMKEY_HRH
+#define CK_VERSION "0.1.0"
+enum TCkCommand
+    {
+    ECkCmdToggle = 0x7101,
+    ECkCmdHold,
+    ECkCmdCamOnly,
+    ECkCmdBackground,
+    ECkCmdHide,
+    ECkCmdLearn,
+    ECkCmdTestFocus,
+    ECkCmdTestShutter
+    };
+#endif

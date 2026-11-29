@@ -1,0 +1,12 @@
+#include <appinfo.rh>
+#include <retrocamkey.rsg>
+UID2 KUidAppRegistrationResourceFile
+UID3 0xE7A3D5F1
+RESOURCE APP_REGISTRATION_INFO
+    {
+    app_file = "retrocamkey";
+    localisable_resource_file = "\\resource\\apps\\retrocamkey";
+    localisable_resource_id = R_CK_LOCALISABLE_APP_INFO;
+    embeddability = KAppNotEmbeddable;
+    newfile = KAppDoesNotSupportNewFile;
+    }

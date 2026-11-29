@@ -1,0 +1,83 @@
+NAME RCKY
+#include <eikon.rh>
+#include <eikon.rsg>
+#include <avkon.rh>
+#include <avkon.rsg>
+#include <appinfo.rh>
+#include "retrocamkey.hrh"
+
+RESOURCE RSS_SIGNATURE { }
+RESOURCE TBUF r_default_document_name { buf = ""; }
+
+RESOURCE EIK_APP_INFO
+    {
+    menubar = r_ck_menubar;
+    cba = r_ck_cba_hide;
+    }
+
+RESOURCE LOCALISABLE_APP_INFO r_ck_localisable_app_info
+    {
+    short_caption = "CamKey";
+    caption_and_icon = CAPTION_AND_ICON_INFO { caption = "RetroCamKey"; number_of_icons = 0; };
+    }
+
+// Right softkey hides to background (Run in background ON)
+RESOURCE CBA r_ck_cba_hide
+    {
+    buttons =
+        {
+        CBA_BUTTON { id = EAknSoftkeyOptions; txt = "Options"; },
+        CBA_BUTTON { id = ECkCmdHide; txt = "Hide"; }
+        };
+    }
+
+// Right softkey exits (Run in background OFF)
+RESOURCE CBA r_ck_cba_exit
+    {
+    buttons =
+        {
+        CBA_BUTTON { id = EAknSoftkeyOptions; txt = "Options"; },
+        CBA_BUTTON { id = EAknSoftkeyExit; txt = "Exit"; }
+        };
+    }
+
+RESOURCE MENU_BAR r_ck_menubar
+    {
+    titles = { MENU_TITLE { menu_pane = r_ck_menu; } };
+    }
+
+RESOURCE MENU_PANE r_ck_menu
+    {
+    items =
+        {
+        MENU_ITEM { command = ECkCmdToggle; txt = "Disable remap"; },
+        MENU_ITEM { command = ECkCmdHold; txt = "Hold time"; },
+        MENU_ITEM { command = ECkCmdCamOnly; txt = "Only in Camera: ON"; },
+        MENU_ITEM { command = ECkCmdBackground; txt = "Run in background: ON"; },
+        MENU_ITEM { command = ECkCmdLearn; txt = "Use last app as Camera"; },
+        MENU_ITEM { command = ECkCmdTestFocus; txt = "Test: inject focus"; },
+        MENU_ITEM { command = ECkCmdTestShutter; txt = "Test: inject shutter"; },
+        MENU_ITEM { command = ECkCmdHide; txt = "Hide to background"; },
+        MENU_ITEM { command = EAknCmdExit; txt = "Exit"; }
+        };
+    }
+
+RESOURCE DIALOG r_ck_holdquery
+    {
+    flags = EGeneralQueryFlags;
+    buttons = R_AVKON_SOFTKEYS_OK_CANCEL;
+    items =
+        {
+        DLG_LINE
+            {
+            type = EAknCtQuery;
+            id = EGeneralQuery;
+            control = AVKON_DATA_QUERY
+                {
+                layout = ENumberLayout;
+                label = "Hold time ms (300-1500)";
+                control = AVKON_INTEGER_EDWIN { min = 300; max = 1500; maxlength = 4; };
+                };
+            }
+        };
+    }

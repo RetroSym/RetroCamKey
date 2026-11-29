@@ -1,0 +1,9 @@
+; Reference only: build.sh makes the SIS with ensymble simplesis (same content, self-signed).
+&EN
+#{"RetroCamKey"},(0xE7A3D5F1),0,1,0
+%{"RetroCamKey"}
+:"RetroCamKey"
+[0x101F7961],0,0,0,{"S60ProductID"}
+"build/fp1/out/retrocamkey.exe"-"!:\sys\bin\retrocamkey.exe"
+"build/fp1/out/retrocamkey.rsc"-"!:\resource\apps\retrocamkey.rsc"
+"build/fp1/out/retrocamkey_reg.rsc"-"!:\private\10003a3f\import\apps\retrocamkey_reg.rsc"
