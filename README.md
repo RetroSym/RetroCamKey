@@ -38,6 +38,10 @@ Options: enable or disable the remap, hold time, "Only in Camera", test buttons 
 
 Uses the Symbian S60 3rd Edition toolchain from [symbian-s60v3-toolchain](https://github.com/manojanasuri16/symbian-s60v3-toolchain) (GnuPoc and GCCE). `sh build.sh` builds for FP1 and FP2 and writes `dist/RetroCamKey.sis` (self-signed with a certificate generated into `cert/`, which is not committed).
 
+## Credit
+
+If you build on this, a link back to this repository is appreciated.
+
 ## Licence
 
 MIT, see `LICENSE`.
